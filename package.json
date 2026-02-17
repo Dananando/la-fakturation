@@ -1,0 +1,50 @@
+{
+  "name": "la-fakturation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare && simple-git-hooks",
+    "lint": "oxlint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio"
+  },
+  "dependencies": {
+    "@mdi/font": "^7.4.0",
+    "better-sqlite3": "^12.6.2",
+    "drizzle-orm": "^0.45.1",
+    "nuxt": "^3.16.0",
+    "vue": "^3.5.0",
+    "vue-router": "^4.5.0",
+    "vuetify": "^3.8.0"
+  },
+  "devDependencies": {
+    "@nuxt/devtools": "^2.4.0",
+    "@types/better-sqlite3": "^7.6.13",
+    "drizzle-kit": "^0.31.9",
+    "lint-staged": "^15.4.0",
+    "oxlint": "^0.16.0",
+    "prettier": "^3.5.0",
+    "sass-embedded": "^1.86.0",
+    "simple-git-hooks": "^2.11.0",
+    "typescript": "^5.7.0",
+    "vite-plugin-vuetify": "^2.1.0"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "npx lint-staged"
+  },
+  "lint-staged": {
+    "*.{ts,vue}": [
+      "oxlint"
+    ],
+    "*.{ts,vue,json,css,md}": [
+      "prettier --check"
+    ]
+  }
+}
