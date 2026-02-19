@@ -3,9 +3,9 @@ import type { FetchError } from 'ofetch'
 export function useApi() {
   const { showError } = useErrorHandler()
 
-  async function api<T>(url: string, options?: Parameters<typeof $fetch>[1]): Promise<T> {
+  const api = async <T>(url: string, options?: Parameters<typeof $fetch>[1]): Promise<T> => {
     try {
-      return await $fetch<T>(url, options)
+      return (await $fetch<T>(url, options)) as T
     } catch (err) {
       const fetchError = err as FetchError
       const statusCode = fetchError.statusCode ?? 500

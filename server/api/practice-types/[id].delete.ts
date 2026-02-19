@@ -1,11 +1,9 @@
-import { eq } from 'drizzle-orm'
-import { db } from '~/server/db'
-import { practiceTypes } from '~/server/db/schema'
+import * as practiceTypesRepo from '~/server/repositories/practiceTypes'
 
 export default defineEventHandler(async (event) => {
   const id = Number(getRouterParam(event, 'id'))
 
-  const [deleted] = await db.delete(practiceTypes).where(eq(practiceTypes.id, id)).returning()
+  const deleted = await practiceTypesRepo.remove(id)
 
   if (!deleted) {
     throw createError({

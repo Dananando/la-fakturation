@@ -1,5 +1,4 @@
-import { db } from '~/server/db'
-import { practiceTypes } from '~/server/db/schema'
+import * as practiceTypesRepo from '~/server/repositories/practiceTypes'
 
 export default defineEventHandler(async (event) => {
   const body = await readBody(event)
@@ -11,14 +10,9 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  const [created] = await db
-    .insert(practiceTypes)
-    .values({
-      practitionerId: body.practitionerId,
-      label: body.label,
-      defaultPrice: body.defaultPrice,
-    })
-    .returning()
-
-  return created
+  return await practiceTypesRepo.create({
+    practitionerId: body.practitionerId,
+    label: body.label,
+    defaultPrice: body.defaultPrice,
+  })
 })

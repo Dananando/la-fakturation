@@ -1,6 +1,4 @@
-import { eq } from 'drizzle-orm'
-import { db } from '~/server/db'
-import { practiceTypes } from '~/server/db/schema'
+import * as practiceTypesRepo from '~/server/repositories/practiceTypes'
 
 export default defineEventHandler(async (event) => {
   const query = getQuery(event)
@@ -13,8 +11,5 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  return await db
-    .select()
-    .from(practiceTypes)
-    .where(eq(practiceTypes.practitionerId, practitionerId))
+  return await practiceTypesRepo.findByPractitionerId(practitionerId)
 })

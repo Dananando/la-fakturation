@@ -67,12 +67,7 @@
 </template>
 
 <script setup lang="ts">
-  interface PracticeType {
-    id: number
-    practitionerId: number
-    label: string
-    defaultPrice: number
-  }
+  import type { PracticeType } from '~/types/practiceType'
 
   const props = defineProps<{
     practitionerId: number | null

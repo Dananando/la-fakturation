@@ -1,6 +1,4 @@
-import { eq } from 'drizzle-orm'
-import { db } from '~/server/db'
-import { practiceTypes } from '~/server/db/schema'
+import * as practiceTypesRepo from '~/server/repositories/practiceTypes'
 
 export default defineEventHandler(async (event) => {
   const id = Number(getRouterParam(event, 'id'))
@@ -13,14 +11,10 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  const [updated] = await db
-    .update(practiceTypes)
-    .set({
-      label: body.label,
-      defaultPrice: body.defaultPrice,
-    })
-    .where(eq(practiceTypes.id, id))
-    .returning()
+  const updated = await practiceTypesRepo.update(id, {
+    label: body.label,
+    defaultPrice: body.defaultPrice,
+  })
 
   if (!updated) {
     throw createError({

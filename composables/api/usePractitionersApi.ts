@@ -1,26 +1,4 @@
-interface Practitioner {
-  id: number
-  firstName: string
-  lastName: string
-  email: string
-  phone: string | null
-  address: string
-  siret: string
-  profession: string
-  taxMention: string
-  createdAt: string
-}
-
-interface PractitionerForm {
-  firstName: string
-  lastName: string
-  email: string
-  phone: string
-  address: string
-  siret: string
-  profession: string
-  taxMention: string
-}
+import type { Practitioner, PractitionerForm } from '~/types/practitioner'
 
 export const usePractitionersApi = () => {
   const { api } = useApi()

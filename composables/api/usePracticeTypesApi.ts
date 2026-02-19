@@ -1,14 +1,5 @@
-interface PracticeType {
-  id: number
-  practitionerId: number
-  label: string
-  defaultPrice: number
-}
-
-interface PracticeTypeForm {
-  label: string
-  defaultPrice: number
-}
+import type { PracticeType, PracticeTypeForm } from '~/types/practiceType'
+import type { ApiDeleteResponse } from '~/types/common'
 
 export const usePracticeTypesApi = () => {
   const { api } = useApi()
@@ -24,6 +15,6 @@ export const usePracticeTypesApi = () => {
     update: (id: number, body: PracticeTypeForm) =>
       api<PracticeType>(`/api/practice-types/${id}`, { method: 'PUT', body }),
     remove: (id: number) =>
-      api<{ success: boolean }>(`/api/practice-types/${id}`, { method: 'DELETE' }),
+      api<ApiDeleteResponse>(`/api/practice-types/${id}`, { method: 'DELETE' }),
   }
 }
