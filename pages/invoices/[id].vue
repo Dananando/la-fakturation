@@ -33,15 +33,6 @@
             >
               Émettre
             </v-btn>
-            <v-spacer />
-            <v-btn
-              color="error"
-              variant="text"
-              prepend-icon="mdi-delete"
-              @click="confirmDelete"
-            >
-              Supprimer
-            </v-btn>
           </template>
 
           <!-- Issued actions -->
@@ -83,6 +74,18 @@
               Marquer payée
             </v-btn>
           </template>
+
+          <v-spacer />
+
+          <!-- PDF download (always available) -->
+          <v-btn
+            variant="text"
+            prepend-icon="mdi-file-pdf-box"
+            :href="`/api/invoices/${invoice.id}/pdf`"
+            target="_blank"
+          >
+            Télécharger PDF
+          </v-btn>
         </v-card-actions>
       </v-card>
 
@@ -97,9 +100,7 @@
         <v-card-actions>
           <v-spacer />
           <v-btn @click="dialog = false">Annuler</v-btn>
-          <v-btn color="primary" :loading="actionLoading" @click="executeAction">
-            Confirmer
-          </v-btn>
+          <v-btn color="primary" :loading="actionLoading" @click="executeAction"> Confirmer </v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -110,7 +111,7 @@
   import type { InvoiceWithDetails, InvoiceStatus } from '~/types/invoice'
 
   const route = useRoute()
-  const { getOne, updateStatus, remove } = useInvoicesApi()
+  const { getOne, updateStatus } = useInvoicesApi()
 
   const invoice = ref<InvoiceWithDetails | null>(null)
   const loading = ref(true)
@@ -118,7 +119,7 @@
   const dialog = ref(false)
   const dialogMessage = ref('')
   const actionLoading = ref(false)
-  const pendingAction = ref<{ type: 'status'; status: InvoiceStatus } | { type: 'delete' } | null>(null)
+  const pendingAction = ref<{ type: 'status'; status: InvoiceStatus } | null>(null)
 
   const load = async () => {
     loading.value = true
@@ -137,26 +138,14 @@
     dialog.value = true
   }
 
-  const confirmDelete = () => {
-    pendingAction.value = { type: 'delete' }
-    dialogMessage.value = 'Supprimer ce brouillon ? Cette action est irréversible.'
-    dialog.value = true
-  }
-
   const executeAction = async () => {
     if (!pendingAction.value || !invoice.value) return
 
     actionLoading.value = true
     try {
-      if (pendingAction.value.type === 'status') {
-        await updateStatus(invoice.value.id, pendingAction.value.status)
-        dialog.value = false
-        await load()
-      } else {
-        await remove(invoice.value.id)
-        dialog.value = false
-        navigateTo('/invoices')
-      }
+      await updateStatus(invoice.value.id, pendingAction.value.status)
+      dialog.value = false
+      await load()
     } finally {
       actionLoading.value = false
     }

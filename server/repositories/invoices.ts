@@ -116,9 +116,7 @@ export const create = async (
     .returning()
 
   if (items.length > 0) {
-    await db
-      .insert(invoiceItems)
-      .values(items.map((item) => ({ ...item, invoiceId: created.id })))
+    await db.insert(invoiceItems).values(items.map((item) => ({ ...item, invoiceId: created.id })))
   }
 
   return created
@@ -137,25 +135,13 @@ export const update = async (
 
     await db.delete(invoiceItems).where(eq(invoiceItems.invoiceId, id))
     if (items.length > 0) {
-      await db
-        .insert(invoiceItems)
-        .values(items.map((item) => ({ ...item, invoiceId: id })))
+      await db.insert(invoiceItems).values(items.map((item) => ({ ...item, invoiceId: id })))
     }
   }
 
-  const [updated] = await db
-    .update(invoices)
-    .set(updateData)
-    .where(eq(invoices.id, id))
-    .returning()
+  const [updated] = await db.update(invoices).set(updateData).where(eq(invoices.id, id)).returning()
 
   return updated ?? null
-}
-
-export const remove = async (id: number) => {
-  await db.delete(invoiceItems).where(eq(invoiceItems.invoiceId, id))
-  const [deleted] = await db.delete(invoices).where(eq(invoices.id, id)).returning()
-  return deleted ?? null
 }
 
 export const updateStatus = async (id: number, status: string, number?: string) => {
@@ -164,11 +150,7 @@ export const updateStatus = async (id: number, status: string, number?: string) 
     updateData.number = number
   }
 
-  const [updated] = await db
-    .update(invoices)
-    .set(updateData)
-    .where(eq(invoices.id, id))
-    .returning()
+  const [updated] = await db.update(invoices).set(updateData).where(eq(invoices.id, id)).returning()
 
   return updated ?? null
 }
