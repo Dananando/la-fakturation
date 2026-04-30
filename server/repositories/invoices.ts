@@ -155,6 +155,15 @@ export const updateStatus = async (id: number, status: string, number?: string) 
   return updated ?? null
 }
 
+export const updateEmailSentAt = async (id: number) => {
+  const [updated] = await db
+    .update(invoices)
+    .set({ emailSentAt: new Date().toISOString() })
+    .where(eq(invoices.id, id))
+    .returning()
+  return updated ?? null
+}
+
 export const generateNumber = async (date: string): Promise<string> => {
   const yearMonth = date.substring(0, 7)
   const prefix = `${yearMonth}-`

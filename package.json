@@ -21,6 +21,7 @@
     "drizzle-orm": "^0.45.1",
     "nuxt": "^3.16.0",
     "pdfmake": "^0.3.7",
+    "resend": "^6.12.2",
     "vue": "^3.5.0",
     "vue-router": "^4.5.0",
     "vuetify": "^3.8.0"

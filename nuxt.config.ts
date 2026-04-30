@@ -5,6 +5,11 @@ export default defineNuxtConfig({
 
   devtools: { enabled: true },
 
+  runtimeConfig: {
+    resendApiKey: '',
+    resendFromEmail: 'facturation@exemple.com',
+  },
+
   build: {
     transpile: ['vuetify'],
   },

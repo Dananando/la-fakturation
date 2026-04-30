@@ -61,6 +61,15 @@
             >
               Annuler
             </v-btn>
+            <v-btn
+              v-if="invoice.patient.email"
+              color="indigo"
+              variant="text"
+              prepend-icon="mdi-email-send"
+              @click="confirmEmail"
+            >
+              Envoyer par email
+            </v-btn>
           </template>
 
           <!-- Overdue actions -->
@@ -72,6 +81,15 @@
               @click="confirmAction('paid', 'Marquer cette facture comme payée ?')"
             >
               Marquer payée
+            </v-btn>
+            <v-btn
+              v-if="invoice.patient.email"
+              color="indigo"
+              variant="text"
+              prepend-icon="mdi-email-send"
+              @click="confirmEmail"
+            >
+              Envoyer par email
             </v-btn>
           </template>
 
@@ -87,6 +105,12 @@
             Télécharger PDF
           </v-btn>
         </v-card-actions>
+
+        <v-card-text v-if="invoice.emailSentAt" class="pt-0">
+          <v-chip size="small" color="indigo" variant="tonal" prepend-icon="mdi-email-check">
+            Email envoyé le {{ formatDateTime(invoice.emailSentAt) }}
+          </v-chip>
+        </v-card-text>
       </v-card>
 
       <InvoicePreview :invoice="invoice" />
@@ -111,7 +135,7 @@
   import type { InvoiceWithDetails, InvoiceStatus } from '~/types/invoice'
 
   const route = useRoute()
-  const { getOne, updateStatus } = useInvoicesApi()
+  const { getOne, updateStatus, sendEmail } = useInvoicesApi()
 
   const invoice = ref<InvoiceWithDetails | null>(null)
   const loading = ref(true)
@@ -119,7 +143,9 @@
   const dialog = ref(false)
   const dialogMessage = ref('')
   const actionLoading = ref(false)
-  const pendingAction = ref<{ type: 'status'; status: InvoiceStatus } | null>(null)
+  const pendingAction = ref<{ type: 'status'; status: InvoiceStatus } | { type: 'email' } | null>(
+    null,
+  )
 
   const load = async () => {
     loading.value = true
@@ -138,12 +164,23 @@
     dialog.value = true
   }
 
+  const confirmEmail = () => {
+    if (!invoice.value?.patient.email) return
+    pendingAction.value = { type: 'email' }
+    dialogMessage.value = `Envoyer cette facture par email à ${invoice.value.patient.email} ?`
+    dialog.value = true
+  }
+
   const executeAction = async () => {
     if (!pendingAction.value || !invoice.value) return
 
     actionLoading.value = true
     try {
-      await updateStatus(invoice.value.id, pendingAction.value.status)
+      if (pendingAction.value.type === 'status') {
+        await updateStatus(invoice.value.id, pendingAction.value.status)
+      } else {
+        await sendEmail(invoice.value.id)
+      }
       dialog.value = false
       await load()
     } finally {

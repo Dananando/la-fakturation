@@ -24,5 +24,7 @@ export const useInvoicesApi = () => {
       api<Invoice>(`/api/invoices/${id}`, { method: 'PUT', body }),
     updateStatus: (id: number, status: InvoiceStatus) =>
       api<Invoice>(`/api/invoices/${id}/status`, { method: 'PUT', body: { status } }),
+    sendEmail: (id: number) =>
+      api<InvoiceWithDetails>(`/api/invoices/${id}/send-email`, { method: 'POST' }),
   }
 }
