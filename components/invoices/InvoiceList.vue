@@ -36,10 +36,7 @@
             />
           </v-col>
           <v-col cols="12" md="4">
-            <PatientSelector
-              v-model="filters.patientId"
-              :practitioner-id="practitionerId"
-            />
+            <PatientSelector v-model="filters.patientId" :practitioner-id="practitionerId" />
           </v-col>
         </v-row>
 
@@ -64,20 +61,7 @@
                 <InvoiceStatusChip :status="item.status as any" />
               </td>
               <td class="text-right">
-                <v-btn
-                  icon="mdi-eye"
-                  size="small"
-                  variant="text"
-                  :to="`/invoices/${item.id}`"
-                />
-                <v-btn
-                  v-if="item.status === 'draft'"
-                  icon="mdi-delete"
-                  size="small"
-                  variant="text"
-                  color="error"
-                  @click="removeInvoice(item.id)"
-                />
+                <v-btn icon="mdi-eye" size="small" variant="text" :to="`/invoices/${item.id}`" />
               </td>
             </tr>
           </tbody>
@@ -96,7 +80,7 @@
     practitionerId: number | null
   }>()
 
-  const { getAll, remove } = useInvoicesApi()
+  const { getAll } = useInvoicesApi()
 
   const items = ref<(Invoice & { patientName: string })[]>([])
 
@@ -125,11 +109,6 @@
       month: filters.month || undefined,
       patientId: filters.patientId || undefined,
     })
-  }
-
-  const removeInvoice = async (id: number) => {
-    await remove(id)
-    await load()
   }
 
   watch(() => props.practitionerId, load, { immediate: true })
